@@ -127,31 +127,31 @@ extern "webview_dispatch" dispatch(w: *Webview, fn: *extern (*Webview, *u8) -> u
 extern "webview_get_window" get_window(w: *Webview) -> *u8
 extern "webview_get_native_handle" get_native_handle(w: *Webview, kind: int) -> *u8
 
-extern "webview_set_title" set_title(w: *Webview, title: *u8) -> int
+extern "webview_set_title" set_title(w: *Webview, title: *const u8) -> int
 extern "webview_set_size" set_size(w: *Webview, width: int, height: int, hints: int) -> int
 
-extern "webview_navigate" navigate(w: *Webview, url: *u8) -> int
-extern "webview_set_html" set_html(w: *Webview, html: *u8) -> int
+extern "webview_navigate" navigate(w: *Webview, url: *const u8) -> int
+extern "webview_set_html" set_html(w: *Webview, html: *const u8) -> int
 
 // Runs `js` before every page's own scripts, on every navigation. This is where a binding installed
 // with `bind` has to be announced to the page.
-extern "webview_init" init(w: *Webview, js: *u8) -> int
+extern "webview_init" init(w: *Webview, js: *const u8) -> int
 
 // Runs `js` in the current page, now. Answers nothing — a result comes back through a `bind`.
-extern "webview_eval" eval(w: *Webview, js: *u8) -> int
+extern "webview_eval" eval(w: *Webview, js: *const u8) -> int
 
 // Makes `name` a function on the page's `window`. The callback is handed the call's id, the
 // arguments as a JSON array, and whatever `arg` was.
-extern "webview_bind" bind(w: *Webview, name: *u8,
-                           fn: *extern (*u8, *u8, *u8) -> unit, arg: *u8) -> int
+extern "webview_bind" bind(w: *Webview, name: *const u8,
+                           fn: *extern (*const u8, *const u8, *u8) -> unit, arg: *u8) -> int
 
-extern "webview_unbind" unbind(w: *Webview, name: *u8) -> int
+extern "webview_unbind" unbind(w: *Webview, name: *const u8) -> int
 
 // Answers a call that `bind` delivered. `status` of 0 resolves the page's promise and anything else
 // rejects it; `result` is JSON either way.
-extern "webview_return" ret(w: *Webview, id: *u8, status: int, result: *u8) -> int
+extern "webview_return" ret(w: *Webview, id: *const u8, status: int, result: *const u8) -> int
 
-extern "webview_version" version() -> *VersionInfo
+extern "webview_version" version() -> *const VersionInfo
 
 // ## The eighteenth entry point, which is not webview's
 //

@@ -176,7 +176,7 @@ end Bound
 // It needs no `@export`: every parameter is a pointer, so `&on_bound` is an address C can call. That
 // is only true because nothing here crosses by value — a callback taking an aggregate by value would
 // need `@export`, and then could not be a closure at all.
-private[webview] on_bound(id: *u8, req: *u8, arg: *u8)
+private[webview] on_bound(id: *const u8, req: *const u8, arg: *u8)
     val bound: *Bound = ptr_cast(arg)
 
     // webview always passes both, so a failure to read one is a corrupt call rather than an absent
@@ -208,7 +208,7 @@ end BoundAsync
 // answer possible at all: webview owns the id and frees it when this returns, so a closure keeping
 // the id it was handed would be keeping a dangling pointer. `from_cstring` answers a sysl string,
 // which owns its bytes.
-private[webview] on_bound_async(id: *u8, req: *u8, arg: *u8)
+private[webview] on_bound_async(id: *const u8, req: *const u8, arg: *u8)
     val bound: *BoundAsync = ptr_cast(arg)
 
     val call = from_cstring(id).unwrap_or("")
